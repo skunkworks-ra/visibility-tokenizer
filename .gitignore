@@ -1,0 +1,40 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+
+# generated data / model artifacts — regenerate via `vistok`, don't commit
+*.npz
+*.pt
+*.png
+!figures/*.png
+!papers/draft/figures/*.png
+data/
+
+# pixi
+.pixi/
+
+# casatools run logs
+casa-*.log
+out/**/*.B/
+out/
+out_v3/
+
+# private notes (symlinks to the author's notes folder)
+STATE.md
+WORKLOG.md
+
+# latex build products
+papers/**/*.aux
+papers/**/*.bbl
+papers/**/*.blg
+papers/**/*.log
+papers/**/*.out
+papers/**/*.pdf
+
+# paper draft (kept local, not in the repo)
+papers/
+scripts/paper_figures.py

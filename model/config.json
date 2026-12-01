@@ -1,0 +1,64 @@
+{
+  "format": "visibility-tokenizer-v2",
+  "model_cfg": {
+    "d_model": 128,
+    "n_layers": 2,
+    "n_heads": 4,
+    "ffn_dim": 256,
+    "enc_dim": 32,
+    "dec_dim": 32,
+    "mask_frac": 0.3,
+    "nll": true,
+    "n_pos_freq": 8,
+    "n_rank_freq": 8,
+    "rank_period": 32,
+    "chan_periods": [
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256
+    ],
+    "min_chan_period": 8,
+    "time_axis": true,
+    "time_periods": [
+      10.0,
+      20.0,
+      40.0,
+      80.0,
+      160.0,
+      320.0
+    ],
+    "meta_rel": true,
+    "bl_periods": [
+      100.0,
+      300.0,
+      1000.0,
+      3000.0,
+      10000.0
+    ],
+    "el_periods": [
+      0.1,
+      0.3,
+      1.0,
+      3.0
+    ],
+    "dec_meta": true,
+    "spw_context": true,
+    "latent_dim": 16,
+    "grad_ckpt": true,
+    "amp_mode": "continuum_ratio",
+    "chunk_size": 64
+  },
+  "meta": {
+    "epoch": 99,
+    "best_val_mse": 0.17750311918183193,
+    "time_window": 5,
+    "chunk_size": 64,
+    "amp_mode": "continuum_ratio",
+    "commit": "229d707b03291ae0dea128726c042fee346f5183-dirty"
+  }
+}

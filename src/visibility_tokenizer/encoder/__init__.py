@@ -1,0 +1,87 @@
+"""Frozen visibility transformer encoder, features, chunking, and streaming dataset.
+
+100% CASA-free and AOFlagger-free.
+"""
+
+from .chunking import VisChunk, chunk_spw_slices, chunk_vis, is_descending_freq, unchunk_mask
+from .dataset import (
+    GroupBatchSampler,
+    V2PixelBatch,
+    V2VisDataset,
+    build_v2_pixels,
+    collate_v2_pixels,
+    pack_matching_groups,
+    read_v2_pixels,
+    v2_pixel_batches,
+    v2_pixel_index,
+)
+from .features import (
+    AMP_MODES,
+    COHERENCE_P_VALUE,
+    CONTINUUM_QUANTILE,
+    MAD_TO_SIGMA,
+    MIN_COHERENT_FRAC,
+    SIGMA_FLOOR,
+    continuum_ref,
+    encode_pol_tokens,
+    robust_noise,
+)
+from .model import (
+    BUNDLE_FORMAT,
+    CONFIG_FILENAME,
+    N_FEAT,
+    WEIGHTS_FILENAME,
+    AxisBlock,
+    V2ModelConfig,
+    V2PixelTransformer,
+    load_bundle,
+    load_v2_bundle,
+    pick_device,
+    save_bundle,
+    save_v2_bundle,
+)
+from .train import V2TrainConfig, evaluate_v2, make_v2_pixel_mask, train_v2, v2_pixel_styles, v2_recon_loss
+
+__all__ = [
+    "AMP_MODES",
+    "BUNDLE_FORMAT",
+    "COHERENCE_P_VALUE",
+    "CONFIG_FILENAME",
+    "CONTINUUM_QUANTILE",
+    "MAD_TO_SIGMA",
+    "MIN_COHERENT_FRAC",
+    "N_FEAT",
+    "SIGMA_FLOOR",
+    "WEIGHTS_FILENAME",
+    "AxisBlock",
+    "GroupBatchSampler",
+    "V2ModelConfig",
+    "V2PixelBatch",
+    "V2PixelTransformer",
+    "V2TrainConfig",
+    "V2VisDataset",
+    "VisChunk",
+    "build_v2_pixels",
+    "chunk_spw_slices",
+    "chunk_vis",
+    "collate_v2_pixels",
+    "continuum_ref",
+    "encode_pol_tokens",
+    "evaluate_v2",
+    "is_descending_freq",
+    "load_bundle",
+    "load_v2_bundle",
+    "make_v2_pixel_mask",
+    "pack_matching_groups",
+    "pick_device",
+    "read_v2_pixels",
+    "robust_noise",
+    "save_bundle",
+    "save_v2_bundle",
+    "train_v2",
+    "unchunk_mask",
+    "v2_pixel_styles",
+    "v2_recon_loss",
+    "v2_pixel_batches",
+    "v2_pixel_index",
+]
