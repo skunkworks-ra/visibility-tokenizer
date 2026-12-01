@@ -55,45 +55,70 @@ pixi run -e bench vistok --help
 
 ## Procedure
 
-1. Copy your MS to a scratch directory. Every command that writes to an
-   MS needs `--allow-prefix <scratch_dir>` and refuses any MS outside it.
-   There is no default.
-2. Compute masks without touching FLAG. `--action` defaults to `apply`,
-   so always pass it:
+**1. Work on a copy.** Make a scratch copy of your MS. Every command that
+writes to an MS needs `--allow-prefix <scratch_dir>` and refuses any MS
+outside that directory. There is no default.
 
-   ```bash
-   pixi run -e flag vistok flag <scratch.ms> --model model --out <run_dir> \
-       --field <field_id> --action calculate --allow-prefix <scratch_dir>
-   ```
+**2. Compute the masks first.** `--action` defaults to `apply`, which
+writes to FLAG straight away, so always pass `calculate` for the first
+run. It writes masks and a report and leaves the MS alone.
 
-3. Look at the result: `<run_dir>/report.json` (flag accounting per
-   field), the `plots/` directory (one baseline's waterfall, raw and after
-   vistok; with several fields, one `plots/` per field), and the clusters:
+```bash
+pixi run -e flag vistok flag <scratch.ms> --model model --out <run_dir> \
+    --field <field_id> --action calculate --allow-prefix <scratch_dir>
+```
 
-   ```bash
-   pixi run -e dev python scripts/cluster_plot.py <run_dir>
-   ```
+**3. Look at the result.** `<run_dir>/report.json` has the flag fractions
+per field. `<run_dir>/plots/` has a waterfall of one baseline before and
+after. To see the clusters:
 
-   This needs `<run_dir>/_work/`, so do not pass `--clean-work`.
-4. Write the masks to FLAG by rerunning step 2 with `--action apply`. A
-   `.flagversions` backup is made first. The masks are added to the flags
-   already in the MS; `--clear-first` replaces them instead.
-5. Calibrate (bandpass, gain, applycal) and look at the corrected
-   spectrum. Flat is a pass. A spike is RFI the mask left behind.
-6. Compare against conventional flagging on the same data. Each command
-   needs `--out`; `vistok <command> --help` lists the rest.
+```bash
+pixi run -e dev python scripts/cluster_plot.py <run_dir>
+```
 
-   | Command | What it does |
-   |:--|:--|
-   | `vistok benchmark <cal.ms> --model model --out <dir> --allow-prefix <scratch_dir>` | flags a calibrator with tfcrop, rflag, AOFlagger and vistok (and none), calibrates each, compares the corrected spectra |
-   | `vistok rescue-image <cal.ms> --model model --out <dir> --allow-prefix <scratch_dir>` | images four sets: vistok, the comparator (rflag by default), the data both keep, and the data only vistok keeps |
-   | `vistok target-image --flux-cal <ms> <run> --phase-cal <ms> <run> --target <ms> <run> --out <dir> --concat <scratch.ms> --refant <ant> --allow-prefix <scratch_dir>` | calibrates a target from its calibrators after tfcrop + rflag and after vistok, and images it |
+This needs `<run_dir>/_work/`, so do not pass `--clean-work`.
 
-   `target-image` takes one single-field MS per role, each with its
-   finished `vistok flag` run directory, so run step 2 on all three first.
+**4. Apply.** Rerun step 2 with `--action apply`. A `.flagversions` backup
+is made first. The new masks are added to the flags already in the MS.
+`--clear-first` replaces them instead.
 
-`examples/flag_ms.sh` wraps step 2 for one or more fields. It sets
-`--allow-prefix` to the MS's own directory.
+**5. Check by calibrating.** Run bandpass, gain and applycal, then look at
+the corrected spectrum of a calibrator. Flat is a pass. A spike is RFI the
+mask left behind.
+
+**6. Compare with tfcrop and rflag.** Each command needs `--out <dir>`;
+`vistok <command> --help` lists the rest.
+
+`benchmark` flags a calibrator with tfcrop, rflag, AOFlagger and vistok
+(and with none), calibrates each, and compares the corrected spectra:
+
+```bash
+pixi run -e bench vistok benchmark <cal.ms> --model model --out <dir> \
+    --allow-prefix <scratch_dir>
+```
+
+`rescue-image` images four sets: vistok, the comparator (rflag by
+default), the data both keep, and the data only vistok keeps:
+
+```bash
+pixi run -e bench vistok rescue-image <cal.ms> --model model --out <dir> \
+    --allow-prefix <scratch_dir>
+```
+
+`target-image` calibrates a target from its calibrators after tfcrop +
+rflag and after vistok, then images it. It takes one single-field MS per
+role, each with its finished `vistok flag` run directory, so run step 2
+on all three first:
+
+```bash
+pixi run -e bench vistok target-image \
+    --flux-cal <ms> <run> --phase-cal <ms> <run> --target <ms> <run> \
+    --out <dir> --concat <scratch.ms> --refant <ant> \
+    --allow-prefix <scratch_dir>
+```
+
+`examples/flag_ms.sh <ms> <field_id> <out_dir> [calculate|apply] [device]`
+wraps step 2. It sets `--allow-prefix` to the MS's own directory.
 
 ## Method
 
