@@ -330,10 +330,7 @@ def plot_rescued_band_comparison(
         maps=remapped_maps,
         stats=remapped_stats,
         labels=[panel_titles[k] for k in panel_order],
-        title=(
-            f"Rescued-band imaging: {report.dataset} ({report.field_name}) "
-            f"-- vistok vs {display_name(report.comparator)}"
-        ),
+        title=f"Rescued-band imaging: vistok vs {display_name(report.comparator)}",
         subtitle=" | ".join(sub_parts),
         tag=tag or "vistok rescue-image",
         dpi=dpi,

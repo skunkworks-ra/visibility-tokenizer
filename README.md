@@ -4,6 +4,37 @@
 at the data's native resolution. No blocking, no averaging, no hand-set
 amplitude threshold.
 
+## What it looks like
+
+Clustering. Each point is one pixel of a field, projected to two
+dimensions. The clusters are named from their amplitude and phase
+coherence, so the RFI clusters sit above the clean range without any
+amplitude threshold being set.
+
+![Cluster diagnostics](figures/cluster_diagnostics.png)
+
+Flagging. One baseline, before and after. The narrow vertical stripes
+in the unflagged waterfall are RFI; after vistok they are flagged, and
+the bandpass structure is still there.
+
+![Waterfall before and after flagging](figures/flagging_waterfall.png)
+
+Recovering images after flagging. `vistok rescue-image` images four
+sets of data: what both flaggers keep, what only vistok keeps, vistok on
+the full band, and tfcrop + rflag on the full band. On this calibrator
+the tfcrop + rflag image is striped by RFI it left in (RMS 16.25 mJy/beam,
+dynamic range 513) and the vistok image is clean (RMS 1.30 mJy/beam,
+dynamic range 6,423). The data only vistok keeps is 15.17% of the
+pixels, and it images on its own to a dynamic range of 4,022.
+
+![Calibrator, vistok against tfcrop + rflag](figures/rescue_calibrator.png)
+
+The same comparison on a science target, calibrated from its
+calibrators. Vistok reaches an RMS of 0.0655 mJy/beam (dynamic range
+170.8) against 0.1087 mJy/beam (98.8) for tfcrop + rflag.
+
+![Target, vistok against tfcrop + rflag](figures/rescue_target.png)
+
 ## Install
 
 Environments are managed with [pixi](https://pixi.sh); `pixi.lock` is
