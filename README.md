@@ -59,8 +59,12 @@ pixi run -e bench vistok --help
 vistok works on your MS in place. You do not need to copy it first.
 
 **1. Compute the masks.** This does not touch your MS. It writes the
-masks and a report to the run directory. Leave `--field` out to do every
-field.
+masks and a report to the run directory. Calibrators and targets are
+separate runs: give it one field ID per run (`listobs` tells you which
+is which) and a different `<run_dir>` for each. vistok works out for
+itself whether the field is a calibrator or a target (see "How it
+works", step 5), and `target-image` below needs one finished run per
+role.
 
 ```bash
 pixi run -e flag vistok flag <ms> --model model --out <run_dir> \
