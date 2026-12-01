@@ -13,9 +13,10 @@ amplitude threshold being set.
 
 ![Cluster diagnostics](figures/cluster_diagnostics.png)
 
-Flagging. One baseline, before and after. The narrow vertical stripes
-in the unflagged waterfall are RFI; after vistok they are flagged, and
-the bandpass structure is still there.
+Flagging. One baseline of VLA L-band data, before and after. The bright
+vertical bands in the unflagged waterfall are RFI. After vistok they are
+flagged (white), and the median amplitude spectrum above no longer has
+the spikes.
 
 ![Waterfall before and after flagging](figures/flagging_waterfall.png)
 
