@@ -12,7 +12,7 @@ from typing import Any
 
 import numpy as np
 
-DEFAULT_SCRATCH_PREFIX: str | None = None  # no default: callers must name the scratch directory
+DEFAULT_SCRATCH_PREFIX: str | None = None  # None: the MS's own directory is the allowed prefix
 
 
 def _casatools_table() -> Any:
@@ -27,16 +27,13 @@ def check_scratch_path(
 ) -> str:
     """Refuse any path outside `allow_prefix` using resolved path containment
     (`Path.resolve().is_relative_to(...)`), immune to sibling-prefix collisions
-    and symlink escapes.
+    and symlink escapes. With no `allow_prefix` the MS's own directory is used,
+    so only an explicit prefix can refuse anything.
 
     Returns the resolved path string so callers can pass it directly to CASA.
     """
     resolved = Path(ms).resolve()
-    if allow_prefix is None:
-        raise PermissionError(
-            f"refusing to touch {resolved}: no scratch directory given (--allow-prefix)."
-        )
-    prefix = Path(allow_prefix).resolve()
+    prefix = resolved.parent if allow_prefix is None else Path(allow_prefix).resolve()
     if not resolved.is_relative_to(prefix):
         raise PermissionError(
             f"refusing to touch {resolved}: outside {prefix}. "

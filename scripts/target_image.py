@@ -10,7 +10,7 @@ images, plots/target_compare_rflag.png.
 
 Run: pixi run -e bench python scripts/target_image.py \
     --flux-cal <ms> <run> --phase-cal <ms> <run> --target <ms> <run> \
-    --out <dir> --concat <scratch.ms> --refant <ant> --allow-prefix <scratch_dir>
+    --out <dir> --concat <concat.ms> --refant <ant>
 """
 
 from __future__ import annotations

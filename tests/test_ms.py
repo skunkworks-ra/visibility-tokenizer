@@ -200,6 +200,15 @@ def test_check_scratch_path_containment(tmp_path):
         check_scratch_path(link, scratch)
 
 
+def test_check_scratch_path_defaults_to_the_ms_own_directory(tmp_path):
+    ms = tmp_path / "obs.ms"
+    ms.mkdir()
+    assert check_scratch_path(ms) == str(ms.resolve())
+    assert check_scratch_path(ms, None) == str(ms.resolve())
+    with pytest.raises(PermissionError):
+        check_scratch_path(ms, tmp_path / "elsewhere")
+
+
 def test_io_metadata_variable_nchan_and_fields(tmp_path):
     # Non-identity DDID -> SPW mapping: DD 0 -> SPW 1 (59 ch), DD 1 -> SPW 0 (63 ch)
     ms = _make_varshape_ms(

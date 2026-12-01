@@ -164,7 +164,7 @@ def _add_common_io_args(parser: argparse.ArgumentParser, *, model_required: bool
     parser.add_argument(
         "--allow-prefix",
         default=None,
-        help="Scratch directory; an MS is only written to if it is under this path (no default)",
+        help="Only write to an MS under this directory (default: the MS's own directory)",
     )
     parser.add_argument(
         "--clean-work",
@@ -307,8 +307,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_tgt.add_argument("--vistok-keep-thresh", type=float, default=0.50)
     p_tgt.add_argument(
         "--allow-prefix",
-        required=True,
-        help="Scratch directory holding --concat; an MS is only written to if it is under this path",
+        default=None,
+        help="Only write to an MS under this directory (default: each MS's own directory)",
     )
 
     return ap
