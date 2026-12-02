@@ -26,6 +26,7 @@ DEFAULT_HIDDEN_DIM: int = 64
 DEFAULT_SEED: int = 0
 DEFAULT_HEAD_SCOPE: str = "ref_ant"
 HEAD_SCOPES: tuple[str, ...] = ("ref_ant", "all")
+ROLES: tuple[str, ...] = ("calibrator", "target")
 
 T = TypeVar("T", bound="_JsonContract")
 
@@ -105,10 +106,13 @@ class FlaggerConfig(_JsonContract):
     hidden_dim: int = DEFAULT_HIDDEN_DIM
     seed: int = DEFAULT_SEED
     head_scope: str = DEFAULT_HEAD_SCOPE
+    role: str | None = None  # given by the user; None falls back to detection
 
     def __post_init__(self) -> None:
         if self.head_scope not in HEAD_SCOPES:
             raise ValueError(f"head_scope must be one of {HEAD_SCOPES}, got {self.head_scope!r}")
+        if self.role is not None and self.role not in ROLES:
+            raise ValueError(f"role must be one of {ROLES} or None, got {self.role!r}")
         if self.resolution <= 0.0:
             raise ValueError(f"resolution must be > 0, got {self.resolution}")
         if self.chan_extend_frac is not None and not (0.0 < float(self.chan_extend_frac) <= 1.0):
@@ -141,6 +145,7 @@ class FlaggerConfig(_JsonContract):
             hidden_dim=int(data.get("hidden_dim", DEFAULT_HIDDEN_DIM)),
             seed=int(data.get("seed", DEFAULT_SEED)),
             head_scope=str(data.get("head_scope", DEFAULT_HEAD_SCOPE)),
+            role=data.get("role"),
         )
 
 

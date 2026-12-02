@@ -60,15 +60,14 @@ vistok works on your MS in place. You do not need to copy it first.
 
 **1. Compute the masks.** This does not touch your MS. It writes the
 masks and a report to the run directory. Calibrators and targets are
-separate runs: give it one field ID per run (`listobs` tells you which
-is which) and a different `<run_dir>` for each. vistok works out for
-itself whether the field is a calibrator or a target (see "How it
-works", step 5), and `target-image` below needs one finished run per
-role.
+separate runs. You tell vistok which one each field is with `--role
+calibrator` or `--role target` (`listobs` tells you which is which), and
+you give it one field ID and its own `<run_dir>` per run. vistok does not
+guess the role, and `target-image` below needs one finished run per role.
 
 ```bash
 pixi run -e flag vistok flag <ms> --model model --out <run_dir> \
-    --field <field_id> --action calculate
+    --field <field_id> --role <calibrator|target> --action calculate
 ```
 
 Always pass `--action calculate` the first time. Without it vistok
@@ -97,7 +96,7 @@ to refuse any MS outside a particular folder, pass `--allow-prefix <dir>`.
 look at the corrected spectrum of a calibrator. Flat is a pass. A spike
 is RFI that the mask missed.
 
-`examples/flag_ms.sh <ms> <field_id> <out_dir> [calculate|apply] [device]`
+`examples/flag_ms.sh <ms> <field_id> <calibrator|target> <out_dir> [calculate|apply] [device]`
 wraps step 1 if you would rather not type the whole command.
 
 ## Comparing against tfcrop and rflag
@@ -134,7 +133,9 @@ pixi run -e bench vistok target-image \
 
 ## How it works
 
-Everything below happens one field at a time.
+Everything below happens one field at a time: clustering, the reference
+antenna and the head are redone for each field. The head is trained on
+one antenna and then applied to all the others.
 
 1. **Features.** Each visibility becomes a compressed amplitude, taken
    relative to the field's continuum level, plus the phase step to the
@@ -159,9 +160,10 @@ Everything below happens one field at a time.
    - Any bad cluster dominated by one antenna also gets that antenna's
      name.
    - Everything else is *good*.
-5. **Calibrator or target?** The phase-step coherence of the good and
-   incoherent clusters decides. On a target dominated by noise,
-   incoherent clusters count as sky, not as bad data.
+5. **Calibrator or target?** You say, with `--role`. On a target
+   dominated by noise, incoherent clusters count as sky, not as bad data.
+   vistok still measures the phase-step coherence and writes it to the
+   report, but it does not use it to decide.
 6. **Head.** vistok picks one healthy reference antenna and trains a
    small classifier on that antenna's pixels to tell good from bad. The
    labels are the cluster names. On a calibrator, pixels whose phase step

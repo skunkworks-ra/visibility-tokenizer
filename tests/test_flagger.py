@@ -214,6 +214,15 @@ def test_regime_delay_invariant_calibrator_large_delay() -> None:
     assert float(np.median(cc[:1200])) > 0.99
 
 
+def test_regime_role_given_by_user_overrides_detection() -> None:
+    sample, clusterer = _make_synthetic_sample(coherent=True, delay_rad=1.2)
+    assert detect_regime(sample, clusterer, min_ant_pixels=50, role="target").coherent_sky is False
+    sample, clusterer = _make_synthetic_sample(coherent=False)
+    reg = detect_regime(sample, clusterer, min_ant_pixels=50, role="calibrator")
+    assert reg.coherent_sky is True
+    assert reg.sky_resultant < 0.95  # still measured and reported
+
+
 def test_regime_thermal_target_merges_incoherent_only() -> None:
     sample, clusterer = _make_synthetic_sample(coherent=False)
     reg = detect_regime(sample, clusterer, phase_cos_floor=0.95, min_ant_pixels=50)

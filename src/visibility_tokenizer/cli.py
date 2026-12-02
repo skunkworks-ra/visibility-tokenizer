@@ -20,7 +20,7 @@ import argparse
 from collections.abc import Sequence
 from pathlib import Path
 
-from visibility_tokenizer.contracts import FlaggerConfig
+from visibility_tokenizer.contracts import ROLES, FlaggerConfig
 
 
 def parse_chan_extend_frac(value: str | float | None) -> float | None:
@@ -94,6 +94,12 @@ def add_flagger_args(parser: argparse.ArgumentParser) -> None:
         ),
     )
     grp.add_argument(
+        "--role",
+        choices=ROLES,
+        default=None,
+        help="calibrator or target. Required for flag; elsewhere omitted means detect from the data",
+    )
+    grp.add_argument(
         "--hidden-dim",
         type=int,
         default=defaults.hidden_dim,
@@ -129,6 +135,7 @@ def flagger_config_from_args(args: argparse.Namespace) -> FlaggerConfig:
         hidden_dim=args.hidden_dim,
         seed=args.seed,
         head_scope=args.head_scope,
+        role=args.role,
     )
 
 
@@ -344,6 +351,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     from visibility_tokenizer import workflows
 
     if args.command == "flag":
+        if args.role is None or not args.field or len(args.field) != 1:
+            parser.error("flag needs --role calibrator|target and exactly one --field")
         report = workflows.run_flag_workflow(
             ms=args.ms,
             model_dir=args.model,

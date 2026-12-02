@@ -452,3 +452,12 @@ def test_viz_cluster_diagnostics_smoke(tmp_path: Path) -> None:
     )
     assert out_png.is_file()
 
+
+
+def test_flag_requires_role_and_one_field(tmp_path: Path) -> None:
+    from visibility_tokenizer.cli import main
+
+    base = ["flag", str(tmp_path / "x.ms"), "--model", "m", "--out", str(tmp_path)]
+    for extra in ([], ["--field", "0"], ["--role", "target"], ["--role", "target", "--field", "0", "1"]):
+        with pytest.raises(SystemExit):
+            main(base + extra)

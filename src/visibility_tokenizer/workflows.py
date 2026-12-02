@@ -408,6 +408,7 @@ def _ensure_vistok_stages(
             "knn": config.knn,
             "resolution": config.resolution,
             "phase_cos_floor": config.phase_cos_floor,
+            "role": config.role,
             "seed": config.seed,
         }
     )
@@ -457,6 +458,7 @@ def _ensure_vistok_stages(
             clusterer,
             phase_cos_floor=config.phase_cos_floor,
             ant_names=field_data.ant_names,
+            role=config.role,
         )
         regime.write_json(clust_regime_json)
         mark_stage_done(

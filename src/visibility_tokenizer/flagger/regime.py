@@ -200,8 +200,11 @@ def detect_regime(
     min_group_pixels: int = 4,
     min_ant_pixels: int = 500,
     ant_names: Sequence[str] | None = None,
+    role: str | None = None,
 ) -> RegimeDecision:
-    """Detect coherent-calibrator vs. thermal-noise-target regime using
+    """If ``role`` is given ("calibrator" or "target") it decides the regime; R_sky is still reported.
+
+    Detect coherent-calibrator vs. thermal-noise-target regime using
     delay-invariant resultant length ``R_sky = median(R)`` over
     ``good | incoherent``-only spectra, and select a healthy ``ref_ant``."""
     x = np.asarray(sample["x"], dtype=np.float32)
@@ -246,6 +249,8 @@ def detect_regime(
         sky_resultant = 0.0
 
     coherent_sky = sky_resultant >= float(phase_cos_floor)
+    if role is not None:
+        coherent_sky = role == "calibrator"
     effective_good_ids = good_ids if coherent_sky else sky_ids
 
     ref_ant = select_ref_ant(
